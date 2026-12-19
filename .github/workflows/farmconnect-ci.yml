@@ -1,0 +1,30 @@
+name: FarmConnect CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: ls -la
+
+      - name: Verify required files exist
+        run: |
+          if [ ! -f "README.md" ] || [ ! -f "prices.csv" ]; then
+            echo "Error: Required files (README.md or prices.csv) are missing!"
+            exit 1
+          fi
+
+      - name: Print success message
+        run: echo "FarmConnect build passed"
